@@ -1,0 +1,6 @@
+L1 (TBL 1.2 mm, GR 1.08, punta 0.1 mm) - RISULTATO M7
+Cd = 0.3114 (media ultime 1000 it di history_M7b), banda Cd 0.05% su ~6000 it (M7 da it 10000 a 16264 + M7b 3160 it).
+Il Cauchy 500/1E-6 non scattava: rumore |dCd|/Cd ~5e-6 per iterazione (ciclo locale sull'urto, tipico AUSM).
+Criterio usato su L2/L3: Cauchy 500 elementi, 1E-5, attivo solo da CONV_STARTITER (L2 14000, L3 20000) a transitorio finito.
+Su L1 lo stesso criterio (1E-5) dalla it 10000 scatta subito: Cd 0.31165 (+0.08%). Da it 3000 sarebbe scattato a 4449 con Cd 0.3050 (-2%, transitorio): per questo CONV_STARTITER alto, e la history di L2/L3 va controllata a posteriori.
+Copia dei file da RAMPA_AUSM_O1_MUSCL_TBL1200 (cartella originale non toccata).
