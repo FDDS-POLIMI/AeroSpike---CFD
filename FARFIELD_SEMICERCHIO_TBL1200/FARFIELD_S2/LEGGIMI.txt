@@ -1,0 +1,22 @@
+Studio del farfield - aerospike B1 a Mach 7 (SU2 8.5.0, RANS SST, AUSM + MUSCL)
+Serie 2 del Lab 06: raggio del farfield R e dimensione delle celle al farfield H crescono insieme.
+
+Cartelle (autosufficienti: mesh .su2 + cfg della rampa + script):
+  S2_R4    R =  4 Rb, H =  2.95 mm,  99.2k celle
+  S2_R8    R =  8 Rb, H =  6.95 mm, 101.9k celle
+  S2_R16   R = 16 Rb, H = 14.9 mm,  103.5k celle
+
+Lancio, una cartella alla volta (8 = numero di processi MPI, adattarlo ai core):
+  cd S2_R4  && bash run_rampa_O1_MUSCL.sh 8
+  cd ../S2_R8  && bash run_rampa_O1_MUSCL.sh 8
+  cd ../S2_R16 && bash run_rampa_O1_MUSCL.sh 8
+oppure in fila (dalla cartella che contiene le cartelle S2_*):
+  for R in S2_R4 S2_R8 S2_R16; do (cd $R && bash run_rampa_O1_MUSCL.sh 8) || break; done
+
+La rampa va da Mach 0.9 a 7 (a ogni Mach AUSM 1o ordine, poi AUSM+MUSCL) e si ferma da sola:
+M7 finale con Cauchy 1E-5 sul Cd da 10000 iterazioni, tetto 20000.
+Durata indicativa ~50-60 min per cartella con 8 processi.
+Se si interrompe: bash run_rampa_O1_MUSCL.sh 8 <step>   (es. M5_O1; serve il restart dello step prima)
+
+Da restituire per ogni cartella:
+  history_M7.csv, surface_M7.csv, log_M7.txt   (flow_M7.vtu se possibile, ~9 MB)

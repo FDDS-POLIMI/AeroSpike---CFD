@@ -1,0 +1,10 @@
+Studio farfield aerospike B1 M7 - Serie 2 (R e H crescono insieme), R = 4 Rb, H al farfield = 2.95 mm.
+Cartella autosufficiente: mesh .su2, cfg della rampa (AUSM 1o ordine -> AUSM+MUSCL, SST), script di lancio.
+Serve SU2 8.5.0 con MPI.
+
+Lancio (dentro questa cartella; 8 = numero di processi, adattarlo ai core disponibili):
+  bash run_rampa_O1_MUSCL.sh 8
+
+Durata indicativa: ~50-60 min con 8 processi (M7 si ferma da solo, Cauchy 1E-5 sul Cd da 10000 it, tetto 20000).
+Se si interrompe a meta': bash run_rampa_O1_MUSCL.sh 8 <step>   es. ... 8 M5_O1  (riparte da li', serve il restart dello step prima)
+Da restituire: history_M7.csv, surface_M7.csv, log_M7.txt (e flow_M7.vtu se possibile).
