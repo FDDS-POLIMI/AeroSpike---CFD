@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Rampa rapida M0.9 -> M7: AUSM O1 a tutti i Mach, MUSCL solo a M7.
+# Uso: bash Allrun [NP] [START] [MESH_FILENAME]
+# O1 intermedi: 3000 iterazioni; M7_O1: 5000; M7 MUSCL: 20000.
+# Altri parametri numerici/fisici invariati; restart dalla fase effettivamente precedente.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+BASE=aerospike_L1.cfg
+NP=${1:-4}
+START=${2:-M09_O1}
+STAGES=(M09_O1 M2_O1 M3_O1 M4_O1 M5_O1 M6_O1 M7_O1 M7)
+fail() { printf '!!! %s\n' "$*" >&2; exit 1; }
+[[ $# -le 3 ]] || fail 'Uso: bash Allrun [NP] [START] [MESH_FILENAME]'
+[[ $NP =~ ^[1-9][0-9]*$ ]] || fail 'NP deve essere un intero positivo'
+[[ -f $BASE ]] || fail "Config base mancante: $BASE"
+valid=0
+for C in "${STAGES[@]}"; do
+    if [[ $C == "$START" ]]; then valid=1; fi
+done
+[[ $valid == 1 ]] || fail "Stadio di partenza non riconosciuto: $START"
+MESH=${3:-$(awk -F= '/^[[:space:]]*MESH_FILENAME[[:space:]]*=/{v=$2; sub(/%.*/,"",v); gsub(/^[[:space:]]+|[[:space:]]+$/,"",v); print v}' "$BASE")}
+[[ -f $MESH ]] || fail "Mesh non trovata: $MESH. Usa il terzo argomento per indicare il nome esatto della mesh."
+command -v mpirun >/dev/null || fail 'mpirun non trovato nel PATH'
+command -v SU2_CFD >/dev/null || fail 'SU2_CFD non trovato nel PATH'
+TMP=$(mktemp .rampa_XXXXXX.cfg)
+trap 'rm -f -- "$TMP"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+GO=0
+PREV=restart_flow.dat
+for C in "${STAGES[@]}"; do
+    if [[ $C == "$START" ]]; then GO=1; fi
+    if [[ $GO == 0 ]]; then PREV="restart_${C}.dat"; continue; fi
+    S=${C%_O1}
+    case $S in
+        M09) MACH=0.9 ;;
+        M2|M3|M4|M5|M6|M7) MACH="${S#M}.0" ;;
+    esac
+    RST=YES
+    [[ $C != M09_O1 ]] || RST=NO
+    EPS=1E-5
+    if [[ $C == *_O1 ]]; then
+        MUSCL=NO; CFL='( 0.1, 1.01, 0.5, 10.0 )'; ITER=3000; CONVSTART=1000
+        if [[ $C == M7_O1 ]]; then ITER=5000; fi
+    else
+        MUSCL=YES; CFL='( 0.1, 1.01, 0.5, 5.0 )'; ITER=20000; CONVSTART=3000; EPS=1E-6
+    fi
+    OUT="restart_${C}.dat"
+    if [[ $RST == YES && ! -s $PREV ]]; then
+        fail "$C richiede $PREV, assente o vuoto. Rampa interrotta."
+    fi
+    # Non accettare per errore un vecchio restart come output del nuovo run.
+    [[ ! -e $OUT ]] || fail "$OUT esiste gia. Spostalo in un backup oppure riparti dallo stadio successivo."
+    # Scrive soltanto un cfg temporaneo, sostituendo le chiavi che variavano
+    # nei file originali (con budget O1 intermedio ridotto). Il config base resta intatto.
+    awk -v mach="$MACH" -v rst="$RST" -v muscl="$MUSCL" \
+        -v cfl="$CFL" -v it="$ITER" -v cs="$CONVSTART" -v eps="$EPS" \
+        -v sol="$PREV" -v out="$OUT" -v stage="$C" -v mesh="$MESH" '
+        BEGIN {
+          v["MACH_NUMBER"]=mach; v["RESTART_SOL"]=rst; v["MUSCL_FLOW"]=muscl;
+          v["CFL_ADAPT_PARAM"]=cfl; v["ITER"]=it; v["CONV_STARTITER"]=cs;
+          v["CONV_CAUCHY_EPS"]=eps; v["SOLUTION_FILENAME"]=sol;
+          v["RESTART_FILENAME"]=out; v["MESH_FILENAME"]=mesh;
+          v["CONV_FILENAME"]="history_" stage;
+          v["VOLUME_FILENAME"]="flow_" stage;
+          v["SURFACE_FILENAME"]="surface_" stage;
+        }
+        {
+          key=$0; sub(/=.*/,"",key); gsub(/^[[:space:]]+|[[:space:]]+$/,"",key);
+          if ($0 ~ /^[[:space:]]*[A-Z_0-9]+[[:space:]]*=/ && key in v) {
+            print key "= " v[key]; seen[key]++;
+          } else print;
+        }
+        END {for (key in v) if (seen[key]!=1) {print "Chiave mancante o duplicata: " key > "/dev/stderr"; exit 1}}
+    ' "$BASE" > "$TMP"
+    printf '\n=== %s | %s | Mach %s | MUSCL=%s | %s processi | da %s ===\n' \
+        "$(date '+%H:%M:%S')" "$C" "$MACH" "$MUSCL" "$NP" "$PREV"
+    if ! mpirun -n "$NP" SU2_CFD "$TMP" 2>&1 | tee "log_${C}.txt"; then
+        fail "$C fallito. Rampa interrotta. Controlla log_${C}.txt."
+    fi
+    [[ -s $OUT ]] || fail "$C terminato ma restart $OUT mancante o vuoto"
+    PREV=$OUT
+done
+printf '\n=== %s | rampa completata ===\n' "$(date '+%H:%M:%S')"
