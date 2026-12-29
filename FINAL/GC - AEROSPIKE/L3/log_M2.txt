@@ -1,0 +1,413 @@
+
+-------------------------------------------------------------------------
+|    ___ _   _ ___                                                      |
+|   / __| | | |_  )   Release 8.5.0 "Harrier"                           |
+|   \__ \ |_| |/ /                                                      |
+|   |___/\___//___|   Suite (Computational Fluid Dynamics Code)         |
+|                                                                       |
+-------------------------------------------------------------------------
+| SU2 Project Website: https://su2code.github.io                        |
+|                                                                       |
+| The SU2 Project is maintained by the SU2 Foundation                   |
+| (http://su2foundation.org)                                            |
+-------------------------------------------------------------------------
+| Copyright 2012-2026, SU2 Contributors                                 |
+|                                                                       |
+| SU2 is free software; you can redistribute it and/or                  |
+| modify it under the terms of the GNU Lesser General Public            |
+| License as published by the Free Software Foundation; either          |
+| version 2.1 of the License, or (at your option) any later version.    |
+|                                                                       |
+| SU2 is distributed in the hope that it will be useful,                |
+| but WITHOUT ANY WARRANTY; without even the implied warranty of        |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| Lesser General Public License for more details.                       |
+|                                                                       |
+| You should have received a copy of the GNU Lesser General Public      |
+| License along with SU2. If not, see <http://www.gnu.org/licenses/>.   |
+-------------------------------------------------------------------------
+
+Parsing config file for zone 0
+
+----------------- Physical Case Definition ( Zone 0 ) -------------------
+Compressible RANS equations.
+Turbulence model: Menter's k-omega SST-2003m with no production modification
+using default hard coded lower limit clipping.
+Hybrid RANS/LES: No Hybrid RANS/LES
+Mach number: 2.
+Angle of attack (AoA): 0 deg, and angle of sideslip (AoS): 0 deg.
+Reynolds number: 0. Reference length 1.
+Reading and writing binary SU2 native restart files.
+Read flow solution from: restart_M2_O1.dat.
+Dimensional simulation.
+The reference area is 0.00125664 m^2.
+The semi-span will be computed using the max y(3D) value.
+The reference length is 0.04 m.
+Reference origin for moment evaluation is (0, 0, 0).
+Surface(s) where the force coefficients are evaluated: wall.
+
+Surface(s) plotted in the output file: wall.
+Input mesh file name: aerospike_mesh_FF_S1_R4_L3_TBLtip500_TBL885_s100_GR108_AR120.su2
+
+--------------- Space Numerical Integration ( Zone 0 ) ------------------
+AUSM solver for the flow inviscid terms.
+Standard Roe without low-dissipation function.
+Second order integration in space, with slope limiter.
+Venkatakrishnan-Wang slope-limiting method, with constant: 0.01.
+Scalar upwind solver for the turbulence model.
+First order integration in space.
+Average of gradients with correction (viscous flow terms).
+Average of gradients with correction (viscous turbulence terms).
+Gradient for upwind reconstruction: inverse-distance weighted Least-Squares.
+Gradient for viscous and source terms: inverse-distance weighted Least-Squares.
+
+--------------- Time Numerical Integration  ( Zone 0 ) ------------------
+Local time stepping (steady state simulation).
+Euler implicit method for the flow equations.
+FGMRES is used for solving the linear system.
+Using a ILU(0) preconditioning.
+Convergence criteria of the linear solver: 1e-06.
+Max number of linear iterations: 150.
+CFL adaptation. Factor down: 0.5, factor up: 1.01,
+                lower limit: 1, upper limit: 6,
+                acceptable linear residual: 0.001'
+                starting iteration: 0.
+Courant-Friedrichs-Lewy number:        1
+Euler implicit time integration for the turbulence model.
+
+------------------ Convergence Criteria  ( Zone 0 ) ---------------------
+Maximum number of solver subiterations: 1000.
+Begin convergence monitoring at iteration 3000.
+Residual minimum value: 1e-14.
+Cauchy series min. value: 1e-05.
+Number of Cauchy elements: 500.
+Begin windowed time average at iteration 0.
+
+-------------------- Output Information ( Zone 0 ) ----------------------
+File writing frequency: 
++------------------------------------+
+|                     File| Frequency|
++------------------------------------+
+|                  RESTART|       250|
+|                 PARAVIEW|       250|
+|         SURFACE_PARAVIEW|       250|
+|              SURFACE_CSV|       250|
++------------------------------------+
+Writing the convergence history file every 1 inner iterations.
+Writing the screen convergence history every 10 inner iterations.
+The tabular file format is CSV (.csv).
+Convergence history file name: history_M2.
+Forces breakdown file name: forces_breakdown.dat.
+Surface file name: surface_M2.
+Volume file name: flow_M2.
+Restart file name: restart_M2.dat.
+
+------------- Config File Boundary Information ( Zone 0 ) ---------------
++-----------------------------------------------------------------------+
+|                        Marker Type|                        Marker Name|
++-----------------------------------------------------------------------+
+|                          Far-field|                              inlet|
+|                                   |                           farfield|
++-----------------------------------------------------------------------+
+|                     Symmetry plane|                               axis|
++-----------------------------------------------------------------------+
+|                    Outlet boundary|                             outlet|
++-----------------------------------------------------------------------+
+|                     Heat flux wall|                               wall|
++-----------------------------------------------------------------------+
+
+-------------------- Output Preprocessing ( Zone 0 ) --------------------
+
+WARNING: SURFACE_PRESSURE_DROP can only be computed for at least 2 surfaces (outlet, inlet, ...)
+
+Screen output fields: INNER_ITER, RMS_DENSITY, RMS_TKE, RMS_DISSIPATION, RMS_ENERGY, DRAG, AVG_CFL
+History output group(s): ITER, RMS_RES, AERO_COEFF, CFL_NUMBER
+Convergence field(s): DRAG
+Warning: No (valid) fields chosen for time convergence monitoring. Time convergence monitoring inactive.
+Volume output fields: COORDINATES, SOLUTION, PRIMITIVE, RESIDUAL
+
+------------------- Geometry Preprocessing ( Zone 0 ) -------------------
+Two dimensional problem.
+373342 grid points before partitioning.
+555270 volume elements before partitioning.
+5 surface markers.
+3494 boundary elements in index 0 (Marker = wall).
+218 boundary elements in index 1 (Marker = axis).
+98 boundary elements in index 2 (Marker = inlet).
+41 boundary elements in index 3 (Marker = farfield).
+207 boundary elements in index 4 (Marker = outlet).
+Executing the partitioning functions.
+Building the graph adjacency structure.
+Calling ParMETIS... graph partitioning complete (2936 edge cuts).
+Distributing ParMETIS coloring.
+Rebalancing vertices.
+Rebalancing volume element connectivity.
+Rebalancing markers and surface elements.
+376810 vertices including ghost points. 
+558204 interior elements including halo cells. 
+370330 triangles.
+187874 quadrilaterals.
+Establishing MPI communication patterns.
+Setting point connectivity.
+Renumbering points (Reverse Cuthill McKee Ordering).
+Recomputing point connectivity.
+Setting element connectivity.
+Checking the numerical grid orientation.
+There has been a re-orientation of 34 TRIANGLE volume elements.
+There has been a re-orientation of 1428 QUADRILATERAL volume elements.
+There has been a re-orientation of 157 LINE surface elements.
+Identifying edges and vertices.
+Setting the control volume structure.
+Area of the computational grid: 0.00875908.
+Searching for the closest normal neighbors to the surfaces.
+Storing a mapping from global to local point index.
+Compute the surface curvature.
+Max K: 305732. Mean K: 262.985. Standard deviation K: 7020.89.
+Computing mesh quality statistics for the dual control volumes.
++--------------------------------------------------------------+
+|           Mesh Quality Metric|        Minimum|        Maximum|
++--------------------------------------------------------------+
+|    Orthogonality Angle (deg.)|             90|             90|
+|     CV Face Area Aspect Ratio|              1|        97.8593|
+|           CV Sub-Volume Ratio|              1|        149.862|
++--------------------------------------------------------------+
+Finding max control volume width.
+Communicating number of neighbors.
+Wetted area = 0.00819113 m^2.
+Area projection in the x-plane = 0.023 m, y-plane = 0 m.
+Max. coordinate in the x-direction = 0.06 m, y-direction = 0.02 m.
+Min. coordinate in the x-direction = -0.04 m, y-direction = 0 m.
+Computing wall distances.
+
+-------------------- Solver Preprocessing ( Zone 0 ) --------------------
+Viscous flow: Computing pressure using the ideal gas law
+based on the free-stream temperature and a density computed
+from the Reynolds number.
+Force coefficients computed using free-stream values.
+
+-- Models:
++------------------------------------------------------------------------------+
+|          Viscosity Model|        Conductivity Model|              Fluid Model|
++------------------------------------------------------------------------------+
+|               SUTHERLAND|          CONSTANT_PRANDTL|             STANDARD_AIR|
++------------------------------------------------------------------------------+
+-- Fluid properties:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|        Ref. Viscosity|     1.716e-05|             1|   N.s/m^2|     1.716e-05|
+|      Sutherland Temp.|        273.15|             1|         K|        273.15|
+|     Sutherland Const.|         110.4|             1|         K|         110.4|
++------------------------------------------------------------------------------+
+|        Prandtl (Lam.)|             -|             -|         -|          0.72|
+|       Prandtl (Turb.)|             -|             -|         -|           0.9|
++------------------------------------------------------------------------------+
+|          Gas Constant|       287.058|             1|  N.m/kg.K|       287.058|
+|      Spec. Heat Ratio|             -|             -|         -|           1.4|
++------------------------------------------------------------------------------+
+-- Initial and free-stream conditions:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|       Static Pressure|           997|             1|        Pa|           997|
+|               Density|     0.0436163|             1|    kg/m^3|     0.0436163|
+|           Temperature|         79.63|             1|         K|         79.63|
+|          Total Energy|        121150|             1|   m^2/s^2|        121150|
+|            Velocity-X|       357.781|             1|       m/s|       357.781|
+|            Velocity-Y|             0|             1|       m/s|             0|
+|    Velocity Magnitude|       357.781|             1|       m/s|       357.781|
++------------------------------------------------------------------------------+
+|             Viscosity|   5.45168e-06|             1|   N.s/m^2|   5.45168e-06|
+|          Conductivity|             -|             1|   W/m^2.K|             -|
+|     Turb. Kin. Energy|      0.122887|             1|   m^2/s^2|      0.122887|
+|     Spec. Dissipation|        98.316|             1|       1/s|        98.316|
++------------------------------------------------------------------------------+
+|           Mach Number|             -|             -|         -|             2|
+|       Reynolds Number|             -|             -|         -|   2.86243e+06|
++------------------------------------------------------------------------------+
+Initialize Jacobian structure (Navier-Stokes). MG level: 0.
+Initialize Jacobian structure (SST model).
+
+------------------- Numerics Preprocessing ( Zone 0 ) -------------------
+
+----------------- Integration Preprocessing ( Zone 0 ) ------------------
+
+------------------- Iteration Preprocessing ( Zone 0 ) ------------------
+Euler/Navier-Stokes/RANS fluid iteration.
+
+------------------------------ Begin Solver -----------------------------
+
+Simulation Run using the Single-zone Driver
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|    rms[Rho]|      rms[k]|      rms[w]|   rms[RhoE]|          CD|     Avg CFL|
++------------------------------------------------------------------------------------------+
+|           0|   -5.616810|   -2.733403|    1.361267|   -0.463644|    0.361843|  1.0100e+00|
+|          10|   -5.549187|   -2.725523|    1.026268|   -0.466951|    0.362218|  1.1157e+00|
+|          20|   -5.572070|   -2.724678|    1.001796|   -0.546955|    0.361964|  1.2324e+00|
+|          30|   -5.638743|   -2.723271|    0.971598|   -0.650373|    0.361473|  1.3613e+00|
+|          40|   -5.734395|   -2.720444|    0.966439|   -0.738606|    0.360920|  1.5038e+00|
+|          50|   -5.831105|   -2.716195|    0.973858|   -0.806039|    0.360337|  1.6611e+00|
+|          60|   -5.911561|   -2.710581|    0.991065|   -0.871699|    0.359729|  1.8349e+00|
+|          70|   -5.988122|   -2.703115|    1.015143|   -0.946564|    0.359098|  2.0268e+00|
+|          80|   -6.051570|   -2.693196|    1.039116|   -1.008009|    0.358447|  2.2389e+00|
+|          90|   -6.093927|   -2.680507|    1.061729|   -1.049378|    0.357794|  2.4731e+00|
+|         100|   -6.121971|   -2.665927|    1.084007|   -1.083734|    0.357137|  2.7319e+00|
+|         110|   -6.143468|   -2.651214|    1.107279|   -1.113783|    0.356451|  3.0177e+00|
+|         120|   -6.162855|   -2.637256|    1.130370|   -1.135260|    0.355735|  3.3334e+00|
+|         130|   -6.177585|   -2.623420|    1.152952|   -1.153734|    0.355003|  3.6821e+00|
+|         140|   -6.190309|   -2.609567|    1.175655|   -1.167844|    0.354326|  4.0674e+00|
+|         150|   -6.198143|   -2.598717|    1.200270|   -1.179020|    0.353732|  4.4929e+00|
+|         160|   -6.206514|   -2.591559|    1.227992|   -1.189186|    0.353176|  4.9630e+00|
+|         170|   -6.214338|   -2.587162|    1.251868|   -1.197819|    0.352633|  5.4822e+00|
+|         180|   -6.223600|   -2.586122|    1.273616|   -1.208171|    0.352126|  6.0000e+00|
+|         190|   -6.234247|   -2.588489|    1.266483|   -1.220266|    0.351722|  6.0000e+00|
+|         200|   -6.241943|   -2.592379|    1.258755|   -1.228744|    0.351445|  6.0000e+00|
+|         210|   -6.244530|   -2.596754|    1.254393|   -1.230818|    0.351289|  6.0000e+00|
+|         220|   -6.243315|   -2.600899|    1.247243|   -1.228390|    0.351247|  6.0000e+00|
+|         230|   -6.240215|   -2.604516|    1.233218|   -1.224026|    0.351314|  6.0000e+00|
+|         240|   -6.234911|   -2.607829|    1.225085|   -1.217099|    0.351488|  6.0000e+00|
+|         250|   -6.230372|   -2.611138|    1.222367|   -1.211429|    0.351759|  6.0000e+00|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_M2.dat                     |
+|Paraview                           |flow_M2.vtu                        |
+|Paraview surface                   |surface_M2.vtu                     |
+|CSV file                           |surface_M2.csv                     |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|    rms[Rho]|      rms[k]|      rms[w]|   rms[RhoE]|          CD|     Avg CFL|
++------------------------------------------------------------------------------------------+
+|         260|   -6.225056|   -2.614668|    1.220634|   -1.204658|    0.352121|  6.0000e+00|
+|         270|   -6.222619|   -2.618469|    1.221007|   -1.201681|    0.352562|  6.0000e+00|
+|         280|   -6.218351|   -2.622351|    1.223589|   -1.195916|    0.353070|  6.0000e+00|
+|         290|   -6.215747|   -2.626039|    1.225951|   -1.192355|    0.353643|  6.0000e+00|
+|         300|   -6.212329|   -2.629231|    1.227625|   -1.187537|    0.354283|  6.0000e+00|
+|         310|   -6.213198|   -2.633668|    0.921150|   -1.190194|    0.354833|  1.0000e+00|
+|         320|   -6.219684|   -2.633968|    0.805816|   -1.200897|    0.354943|  1.0000e+00|
+|         330|   -6.223360|   -2.634216|    0.811935|   -1.204560|    0.355057|  1.0829e+00|
+|         340|   -6.225467|   -2.634449|    0.824557|   -1.206252|    0.355185|  1.1961e+00|
+|         350|   -6.226170|   -2.634675|    0.838866|   -1.206712|    0.355329|  1.3213e+00|
+|         360|   -6.225760|   -2.634886|    0.855868|   -1.205863|    0.355492|  1.4595e+00|
+|         370|   -6.225173|   -2.635070|    0.875106|   -1.204882|    0.355677|  1.6122e+00|
+|         380|   -6.224653|   -2.635215|    0.895181|   -1.203996|    0.355887|  1.7809e+00|
+|         390|   -6.223808|   -2.635309|    0.915623|   -1.202658|    0.356128|  1.9672e+00|
+|         400|   -6.222598|   -2.635336|    0.937294|   -1.200868|    0.356403|  2.1730e+00|
+|         410|   -6.221387|   -2.635279|    0.960112|   -1.199082|    0.356717|  2.4004e+00|
+|         420|   -6.220115|   -2.635126|    0.983568|   -1.197173|    0.357077|  2.6515e+00|
+|         430|   -6.218843|   -2.634862|    1.010962|   -1.195302|    0.357486|  2.9289e+00|
+|         440|   -6.217347|   -2.634470|    1.036560|   -1.193186|    0.357957|  3.2354e+00|
+|         450|   -6.215482|   -2.633928|    1.063008|   -1.190498|    0.358495|  3.5738e+00|
+|         460|   -6.212698|   -2.633209|    1.091045|   -1.186565|    0.359114|  3.9477e+00|
+|         470|   -6.210231|   -2.632278|    1.120585|   -1.183010|    0.359825|  4.3608e+00|
+|         480|   -6.209197|   -2.631120|    1.151070|   -1.181396|    0.360641|  4.8170e+00|
+|         490|   -6.205017|   -2.629759|    1.182861|   -1.175567|    0.361580|  5.3210e+00|
+|         500|   -6.202405|   -2.628244|    1.215629|   -1.171761|    0.362661|  5.8777e+00|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_M2.dat                     |
+|Paraview                           |flow_M2.vtu                        |
+|Paraview surface                   |surface_M2.vtu                     |
+|CSV file                           |surface_M2.csv                     |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|    rms[Rho]|      rms[k]|      rms[w]|   rms[RhoE]|          CD|     Avg CFL|
++------------------------------------------------------------------------------------------+
+|         510|   -6.200655|   -2.626873|    1.227302|   -1.169500|    0.363876|  6.0000e+00|
+|         520|   -6.199822|   -2.625634|    1.225705|   -1.168292|    0.365147|  6.0000e+00|
+|         530|   -6.199336|   -2.624381|    1.223380|   -1.167585|    0.366475|  6.0000e+00|
+|         540|   -6.200081|   -2.623072|    1.220507|   -1.168472|    0.367861|  6.0000e+00|
+|         550|   -6.200628|   -2.621692|    1.217073|   -1.169125|    0.369307|  6.0000e+00|
+|         560|   -6.200715|   -2.620224|    1.213205|   -1.169113|    0.370810|  6.0000e+00|
+|         570|   -6.200616|   -2.618637|    1.209033|   -1.168952|    0.372369|  6.0000e+00|
+|         580|   -6.200231|   -2.616893|    1.204561|   -1.168431|    0.373978|  6.0000e+00|
+|         590|   -6.202202|   -2.614976|    1.199725|   -1.171023|    0.375633|  6.0000e+00|
+|         600|   -6.206389|   -2.616194|    0.810837|   -1.179114|    0.376685|  1.0000e+00|
+|         610|   -6.212401|   -2.615801|    0.759821|   -1.188243|    0.376966|  1.0615e+00|
+|         620|   -6.216009|   -2.615321|    0.773169|   -1.191318|    0.377274|  1.1726e+00|
+|         630|   -6.218219|   -2.614776|    0.788096|   -1.193209|    0.377616|  1.2953e+00|
+|         640|   -6.219061|   -2.614167|    0.804297|   -1.194043|    0.377995|  1.4308e+00|
+|         650|   -6.219015|   -2.613490|    0.821674|   -1.193877|    0.378418|  1.5805e+00|
+|         660|   -6.219294|   -2.612739|    0.840263|   -1.194166|    0.378887|  1.7458e+00|
+|         670|   -6.219456|   -2.611905|    0.859923|   -1.194257|    0.379410|  1.9285e+00|
+|         680|   -6.219307|   -2.610980|    0.880931|   -1.193992|    0.379993|  2.1302e+00|
+|         690|   -6.219246|   -2.609954|    0.903592|   -1.193777|    0.380641|  2.3531e+00|
+|         700|   -6.218568|   -2.608818|    0.927451|   -1.192882|    0.381364|  2.5993e+00|
+|         710|   -6.217488|   -2.607563|    0.952047|   -1.191500|    0.382171|  2.8712e+00|
+|         720|   -6.217430|   -2.606173|    0.977548|   -1.191354|    0.383071|  3.1716e+00|
+|         730|   -6.216512|   -2.604630|    1.003787|   -1.190140|    0.384076|  3.5034e+00|
+|         740|   -6.215900|   -2.602927|    1.030338|   -1.189445|    0.385200|  3.8700e+00|
+|         750|   -6.215271|   -2.601067|    1.057404|   -1.188607|    0.386459|  4.2748e+00|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_M2.dat                     |
+|Paraview                           |flow_M2.vtu                        |
+|Paraview surface                   |surface_M2.vtu                     |
+|CSV file                           |surface_M2.csv                     |
++-----------------------------------------------------------------------+
++------------------------------------------------------------------------------------------+
+|  Inner_Iter|    rms[Rho]|      rms[k]|      rms[w]|   rms[RhoE]|          CD|     Avg CFL|
++------------------------------------------------------------------------------------------+
+|         760|   -6.214020|   -2.599060|    1.084803|   -1.187129|    0.387870|  4.7221e+00|
+|         770|   -6.212564|   -2.596939|    1.112365|   -1.185300|    0.389458|  5.2161e+00|
+|         780|   -6.210569|   -2.594769|    1.139917|   -1.182808|    0.391250|  5.7618e+00|
+|         790|   -6.209824|   -2.592837|    1.152805|   -1.182026|    0.393250|  6.0000e+00|
+|         800|   -6.210290|   -2.591401|    1.145988|   -1.182841|    0.395327|  6.0000e+00|
+|         810|   -6.209460|   -2.590399|    1.139076|   -1.182009|    0.397467|  6.0000e+00|
+|         820|   -6.211337|   -2.589893|    1.132634|   -1.184527|    0.399676|  6.0000e+00|
+|         830|   -6.211751|   -2.589942|    1.126628|   -1.185036|    0.401955|  6.0000e+00|
+|         840|   -6.212690|   -2.590573|    1.121015|   -1.186136|    0.404305|  6.0000e+00|
+|         850|   -6.214212|   -2.591806|    1.115906|   -1.187991|    0.406720|  6.0000e+00|
+|         860|   -6.215508|   -2.593654|    1.111424|   -1.189307|    0.409191|  6.0000e+00|
+|         870|   -6.217073|   -2.596111|    1.107666|   -1.190975|    0.411705|  6.0000e+00|
+|         880|   -6.219424|   -2.599192|    1.104659|   -1.193426|    0.414246|  6.0000e+00|
+|         890|   -6.222617|   -2.602902|    1.102472|   -1.196902|    0.416797|  6.0000e+00|
+|         900|   -6.225148|   -2.607257|    1.101120|   -1.199337|    0.419339|  6.0000e+00|
+|         910|   -6.228580|   -2.612269|    1.100445|   -1.202759|    0.421855|  6.0000e+00|
+|         920|   -6.232825|   -2.617934|    1.100144|   -1.207156|    0.424328|  6.0000e+00|
+|         930|   -6.236885|   -2.624234|    1.099949|   -1.211168|    0.426745|  6.0000e+00|
+|         940|   -6.241994|   -2.631166|    1.099767|   -1.216473|    0.429092|  6.0000e+00|
+|         950|   -6.247070|   -2.638698|    1.099588|   -1.221682|    0.431360|  6.0000e+00|
+|         960|   -6.252641|   -2.646780|    1.099459|   -1.227449|    0.433540|  6.0000e+00|
+|         970|   -6.258231|   -2.655365|    1.099426|   -1.233203|    0.435624|  6.0000e+00|
+|         980|   -6.264363|   -2.664404|    1.099560|   -1.239622|    0.437607|  6.0000e+00|
+|         990|   -6.270712|   -2.673822|    1.099836|   -1.246303|    0.439484|  6.0000e+00|
+|         999|   -6.276612|   -2.682546|    1.100169|   -1.252559|    0.441080|  6.0000e+00|
+
+----------------------------- Solver Exit -------------------------------
+
+Maximum number of iterations reached (ITER = 1000) before convergence.
++-----------------------------------------------------------------------+
+|      Convergence Field     |     Value    |   Criterion  |  Converged |
++-----------------------------------------------------------------------+
+|                  Cauchy[CD]|   0.000392059|       < 1e-05|          No|
++-----------------------------------------------------------------------+
+-------------------------------------------------------------------------
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart_M2.dat                     |
+|Paraview                           |flow_M2.vtu                        |
+|Paraview surface                   |surface_M2.vtu                     |
+|CSV file                           |surface_M2.csv                     |
++-----------------------------------------------------------------------+
+
+--------------------------- Finalizing Solver ---------------------------
+Deleted CNumerics container.
+Deleted CIntegration container.
+Deleted CSolver container.
+Deleted CIteration container.
+Deleted CInterface container.
+Deleted CGeometry container.
+Deleted CFreeFormDefBox class.
+Deleted CSurfaceMovement class.
+Deleted CVolumetricMovement class.
+Deleted CConfig container.
+Deleted nInst container.
+Deleted COutput class.
+-------------------------------------------------------------------------
+
+------------------------- Exit Success (SU2_CFD) ------------------------
+

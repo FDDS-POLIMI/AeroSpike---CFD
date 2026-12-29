@@ -1,0 +1,34 @@
+FINAL - livello 1 (RefinementLevel = 1) - aerospike B1, M7, SST
+==================================================================
+Mesh: generata da GenerateGrid_Aerospike.m della cartella FINAL (unica modifica: RefinementLevel 3 -> 1,
+copia in GenerateGrid_Aerospike_L1.m), Gmsh 4.15.2:
+  aerospike_mesh_FF_S1_R4_L1_TBLtip500_TBL885_s100_GR108_AR120.su2
+  136583 celle (91498 triangoli + 45085 quad), 91832 nodi, nessuna cella invertita
+  BL corpo 0.885 mm (28 strati, GR 1.0756), BL aerodome 0.5 mm (21 strati, GR 1.0793), y1 = 10 um
+  Semicerchio R = 4 Rb (Serie 1), marker wall / axis / inlet / farfield / outlet
+
+Cfg: stessi del caso farfield (AUSM 1o ordine -> AUSM + MUSCL, VW 0.01, SST, TI 0.08%, M7 T 79.63 K p 997 Pa,
+REF_AREA = pi*Rb^2), cambiata solo MESH_FILENAME.
+M7 (16/12): si ferma quando rms[Rho] <= -8 E Cauchy Cd < 1E-5 (da 10000 it), tetto 20000 it.
+
+Ordine di lancio (ognuno parte dal restart del precedente):
+  M09_O1 M09 M2_O1 M2 M3_O1 M3 M4_O1 M4 M5_O1 M5 M6_O1 M6 M7_O1 M7
+
+Comandi (CMD di Windows):
+  docker start 498201167ffb
+  docker exec -it 498201167ffb bash
+  cd ~/DATA/"SU2-AEROSPIKE-TestCase-Final - Copia"/FINAL/L1
+  mpirun -n 8 SU2_CFD M09_O1.cfg 2>&1 | tee log_M09_O1.txt
+  mpirun -n 8 SU2_CFD M09.cfg    2>&1 | tee log_M09.txt
+  mpirun -n 8 SU2_CFD M2_O1.cfg  2>&1 | tee log_M2_O1.txt
+  mpirun -n 8 SU2_CFD M2.cfg     2>&1 | tee log_M2.txt
+  mpirun -n 8 SU2_CFD M3_O1.cfg  2>&1 | tee log_M3_O1.txt
+  mpirun -n 8 SU2_CFD M3.cfg     2>&1 | tee log_M3.txt
+  mpirun -n 8 SU2_CFD M4_O1.cfg  2>&1 | tee log_M4_O1.txt
+  mpirun -n 8 SU2_CFD M4.cfg     2>&1 | tee log_M4.txt
+  mpirun -n 8 SU2_CFD M5_O1.cfg  2>&1 | tee log_M5_O1.txt
+  mpirun -n 8 SU2_CFD M5.cfg     2>&1 | tee log_M5.txt
+  mpirun -n 8 SU2_CFD M6_O1.cfg  2>&1 | tee log_M6_O1.txt
+  mpirun -n 8 SU2_CFD M6.cfg     2>&1 | tee log_M6.txt
+  mpirun -n 8 SU2_CFD M7_O1.cfg  2>&1 | tee log_M7_O1.txt
+  mpirun -n 8 SU2_CFD M7.cfg     2>&1 | tee log_M7.txt
